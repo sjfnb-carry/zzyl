@@ -1,27 +1,34 @@
 package com.zzyl.common.core.page;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import java.io.Serializable;
 import java.util.List;
 
 /**
  * 表格分页数据对象
- * 
+ *
  * @author ruoyi
  */
-public class TableDataInfo implements Serializable
+@ApiModel(description = "表格分页数据对象")
+public class TableDataInfo<T> implements Serializable
 {
     private static final long serialVersionUID = 1L;
 
     /** 总记录数 */
+    @ApiModelProperty(value = "总记录数", example = "100")
     private long total;
 
     /** 列表数据 */
-    private List<?> rows;
+    @ApiModelProperty(value = "列表数据")
+    private List<T> rows;
 
     /** 消息状态码 */
+    @ApiModelProperty(value = "消息状态码", example = "200")
     private int code;
 
     /** 消息内容 */
+    @ApiModelProperty(value = "消息内容", example = "操作成功")
     private String msg;
 
     /**
@@ -33,16 +40,17 @@ public class TableDataInfo implements Serializable
 
     /**
      * 分页
-     * 
+     *
      * @param list 列表数据
      * @param total 总记录数
      */
-    public TableDataInfo(List<?> list, long total)
+    public TableDataInfo(List<T> list, long total)
     {
         this.rows = list;
         this.total = total;
     }
 
+    @ApiModelProperty(value = "总记录数", example = "100")
     public long getTotal()
     {
         return total;
@@ -53,16 +61,18 @@ public class TableDataInfo implements Serializable
         this.total = total;
     }
 
-    public List<?> getRows()
+    @ApiModelProperty(value = "列表数据")
+    public List<T> getRows()
     {
         return rows;
     }
 
-    public void setRows(List<?> rows)
+    public void setRows(List<T> rows)
     {
         this.rows = rows;
     }
 
+    @ApiModelProperty(value = "消息状态码", example = "200")
     public int getCode()
     {
         return code;
@@ -73,6 +83,7 @@ public class TableDataInfo implements Serializable
         this.code = code;
     }
 
+    @ApiModelProperty(value = "消息内容", example = "操作成功")
     public String getMsg()
     {
         return msg;

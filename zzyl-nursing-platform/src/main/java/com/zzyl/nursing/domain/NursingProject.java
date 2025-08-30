@@ -1,6 +1,8 @@
 package com.zzyl.nursing.domain;
 
 import java.math.BigDecimal;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.zzyl.common.annotation.Excel;
@@ -8,43 +10,52 @@ import com.zzyl.common.core.domain.BaseEntity;
 
 /**
  * 护理项目对象 nursing_project
- * 
+ *
  * @author ruoyi
  * @date 2025-08-28
  */
+@ApiModel(description = "护理项目实体类")
 public class NursingProject extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 编号 */
+    @ApiModelProperty(value = "编号", example = "1")
     private Long id;
 
     /** 名称 */
     @Excel(name = "名称")
+    @ApiModelProperty(value = "名称", example = "基础护理")
     private String name;
 
     /** 排序号 */
     @Excel(name = "排序号")
+    @ApiModelProperty(value = "排序号", example = "1")
     private Long orderNo;
 
     /** 单位 */
     @Excel(name = "单位")
+    @ApiModelProperty(value = "单位", example = "次")
     private String unit;
 
     /** 价格 */
     @Excel(name = "价格")
+    @ApiModelProperty(value = "价格", example = "100.00")
     private BigDecimal price;
 
     /** 图片 */
     @Excel(name = "图片")
+    @ApiModelProperty(value = "图片URL", example = "https://example.com/image.jpg")
     private String image;
 
     /** 护理要求 */
     @Excel(name = "护理要求")
+    @ApiModelProperty(value = "护理要求", example = "每日一次，每次30分钟")
     private String nursingRequirement;
 
     /** 状态（0：禁用，1：启用） */
     @Excel(name = "状态", readConverterExp = "0=：禁用，1：启用")
+    @ApiModelProperty(value = "状态（0：禁用，1：启用）", example = "1")
     private Long status;
 
     public void setId(Long id) 
