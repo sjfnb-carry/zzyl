@@ -25,7 +25,7 @@ import com.zzyl.common.core.page.TableDataInfo;
  * 护理等级Controller
  * 
  * @author ruoyi
- * @date 2025-08-28
+ * @date 2025-08-30
  */
 @RestController
 @RequestMapping("/nursing/level")

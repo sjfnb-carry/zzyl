@@ -7,7 +7,7 @@ import com.zzyl.nursing.domain.NursingLevel;
  * 护理等级Mapper接口
  * 
  * @author ruoyi
- * @date 2025-08-28
+ * @date 2025-08-30
  */
 public interface NursingLevelMapper 
 {

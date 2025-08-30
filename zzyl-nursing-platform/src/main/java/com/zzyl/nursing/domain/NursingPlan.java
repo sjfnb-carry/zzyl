@@ -9,7 +9,7 @@ import com.zzyl.common.core.domain.BaseEntity;
  * 护理计划对象 nursing_plan
  * 
  * @author ruoyi
- * @date 2025-08-28
+ * @date 2025-08-30
  */
 public class NursingPlan extends BaseEntity
 {
@@ -19,7 +19,6 @@ public class NursingPlan extends BaseEntity
     private Integer id;
 
     /** 排序号 */
-    @Excel(name = "排序号")
     private Integer sortNo;
 
     /** 名称 */

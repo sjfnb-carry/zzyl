@@ -10,14 +10,13 @@ import com.zzyl.common.core.domain.BaseEntity;
  * 护理等级对象 nursing_level
  * 
  * @author ruoyi
- * @date 2025-08-28
+ * @date 2025-08-30
  */
 public class NursingLevel extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 主键ID */
-    @Excel(name = "主键ID")
     private Long id;
 
     /** 等级名称 */
