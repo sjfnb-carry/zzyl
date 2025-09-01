@@ -1,17 +1,16 @@
 package com.zzyl.nursing.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingProject;
-import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 护理项目Mapper接口
  * 
  * @author ruoyi
- * @date 2025-08-28
+ * @date 2025-08-31
  */
-@Mapper
-public interface NursingProjectMapper 
+public interface NursingProjectMapper extends BaseMapper<NursingProject>
 {
     /**
      * 查询护理项目

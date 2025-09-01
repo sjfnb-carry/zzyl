@@ -1,5 +1,6 @@
 package com.zzyl.nursing.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingPlan;
 
@@ -7,9 +8,9 @@ import com.zzyl.nursing.domain.NursingPlan;
  * 护理计划Mapper接口
  * 
  * @author ruoyi
- * @date 2025-08-30
+ * @date 2025-08-31
  */
-public interface NursingPlanMapper 
+public interface NursingPlanMapper extends BaseMapper<NursingPlan>
 {
     /**
      * 查询护理计划

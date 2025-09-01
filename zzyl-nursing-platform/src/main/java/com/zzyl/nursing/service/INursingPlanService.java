@@ -1,5 +1,6 @@
 package com.zzyl.nursing.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingPlan;
 
@@ -7,9 +8,9 @@ import com.zzyl.nursing.domain.NursingPlan;
  * 护理计划Service接口
  * 
  * @author ruoyi
- * @date 2025-08-30
+ * @date 2025-08-31
  */
-public interface INursingPlanService 
+public interface INursingPlanService extends IService<NursingPlan>
 {
     /**
      * 查询护理计划

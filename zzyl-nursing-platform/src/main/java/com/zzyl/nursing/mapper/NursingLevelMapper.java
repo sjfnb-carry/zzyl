@@ -1,5 +1,6 @@
 package com.zzyl.nursing.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingLevel;
 
@@ -7,9 +8,9 @@ import com.zzyl.nursing.domain.NursingLevel;
  * 护理等级Mapper接口
  * 
  * @author ruoyi
- * @date 2025-08-30
+ * @date 2025-08-31
  */
-public interface NursingLevelMapper 
+public interface NursingLevelMapper extends BaseMapper<NursingLevel>
 {
     /**
      * 查询护理等级
