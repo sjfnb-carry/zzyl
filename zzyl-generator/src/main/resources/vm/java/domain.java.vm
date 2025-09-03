@@ -12,7 +12,8 @@ import com.zzyl.common.core.domain.BaseEntity;
 #elseif($table.tree)
 import com.zzyl.common.core.domain.TreeEntity;
 #end
-import lombok.Data;  ## 导入lombok的依赖
+    ## 导入lombok的依赖
+import lombok.Data;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 

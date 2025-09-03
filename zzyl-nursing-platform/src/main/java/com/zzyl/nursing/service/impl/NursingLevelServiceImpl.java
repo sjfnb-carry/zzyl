@@ -1,17 +1,18 @@
 package com.zzyl.nursing.service.impl;
 
-import java.util.List;
-import com.zzyl.common.utils.DateUtils;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zzyl.nursing.domain.NursingLevel;
+import com.zzyl.nursing.dto.NursingLevelDto;
+import com.zzyl.nursing.mapper.NursingLevelMapper;
+import com.zzyl.nursing.service.INursingLevelService;
+import com.zzyl.nursing.vo.NursingLevelVo;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.zzyl.nursing.mapper.NursingLevelMapper;
-import com.zzyl.nursing.domain.NursingLevel;
-import com.zzyl.nursing.service.INursingLevelService;
-import com.zzyl.nursing.mapper.NursingLevelMapper;
-import com.zzyl.nursing.domain.NursingLevel;
-import com.zzyl.nursing.service.INursingLevelService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * 护理等级Service业务层处理
@@ -20,8 +21,7 @@ import java.util.Arrays;
  * @date 2025-08-31
  */
 @Service
-public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, NursingLevel> implements INursingLevelService
-{
+public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, NursingLevel> implements INursingLevelService {
     @Autowired
     private NursingLevelMapper nursingLevelMapper;
 
@@ -32,9 +32,11 @@ public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, Nur
      * @return 护理等级
      */
     @Override
-    public NursingLevel selectNursingLevelById(Long id)
-    {
-        return getById(id);
+    public NursingLevelVo selectNursingLevelById(Integer id) {
+        NursingLevel nursingLevel = getById(id);
+        NursingLevelVo nursingLevelVo = new NursingLevelVo();
+        BeanUtils.copyProperties(nursingLevel, nursingLevelVo);
+        return nursingLevelVo;
     }
 
     /**
@@ -44,8 +46,7 @@ public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, Nur
      * @return 护理等级
      */
     @Override
-    public List<NursingLevel> selectNursingLevelList(NursingLevel nursingLevel)
-    {
+    public List<NursingLevel> selectNursingLevelList(NursingLevel nursingLevel) {
         return nursingLevelMapper.selectNursingLevelList(nursingLevel);
     }
 
@@ -56,8 +57,9 @@ public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, Nur
      * @return 结果
      */
     @Override
-    public int insertNursingLevel(NursingLevel nursingLevel)
-    {
+    public int insertNursingLevel(NursingLevelDto nursingLevelDto) {
+        NursingLevel nursingLevel = new NursingLevel();
+        BeanUtils.copyProperties(nursingLevelDto, nursingLevel);
         return save(nursingLevel) ? 1 : 0;
     }
 
@@ -68,8 +70,9 @@ public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, Nur
      * @return 结果
      */
     @Override
-    public int updateNursingLevel(NursingLevel nursingLevel)
-    {
+    public int updateNursingLevel(NursingLevelDto nursingLevelDto) {
+        NursingLevel nursingLevel = new NursingLevel();
+        BeanUtils.copyProperties(nursingLevelDto, nursingLevel);
         return updateById(nursingLevel) ? 1 : 0;
     }
 
@@ -80,8 +83,7 @@ public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, Nur
      * @return 结果
      */
     @Override
-    public int deleteNursingLevelByIds(Long[] ids)
-    {
+    public int deleteNursingLevelByIds(Long[] ids) {
         return removeByIds(Arrays.asList(ids)) ? 1 : 0;
     }
 
@@ -92,8 +94,14 @@ public class NursingLevelServiceImpl extends ServiceImpl<NursingLevelMapper, Nur
      * @return 结果
      */
     @Override
-    public int deleteNursingLevelById(Long id)
-    {
+    public int deleteNursingLevelById(Integer id) {
         return removeById(id) ? 1 : 0;
+    }
+
+    @Override
+    public List<NursingLevel> listAll() {
+        LambdaQueryWrapper<NursingLevel> qw = new LambdaQueryWrapper<>();
+        qw.eq(NursingLevel::getStatus, 1);
+        return nursingLevelMapper.selectList(qw);
     }
 }

@@ -1,17 +1,17 @@
 package com.zzyl.nursing.service.impl;
 
-import java.util.List;
-import com.zzyl.common.utils.DateUtils;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.zzyl.nursing.domain.NursingProject;
+import com.zzyl.nursing.mapper.NursingProjectMapper;
+import com.zzyl.nursing.service.INursingProjectService;
+import com.zzyl.nursing.vo.NursingProjectVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.zzyl.nursing.mapper.NursingProjectMapper;
-import com.zzyl.nursing.domain.NursingProject;
-import com.zzyl.nursing.service.INursingProjectService;
-import com.zzyl.nursing.mapper.NursingProjectMapper;
-import com.zzyl.nursing.domain.NursingProject;
-import com.zzyl.nursing.service.INursingProjectService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 护理项目Service业务层处理
@@ -20,8 +20,7 @@ import java.util.Arrays;
  * @date 2025-08-31
  */
 @Service
-public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper, NursingProject> implements INursingProjectService
-{
+public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper, NursingProject> implements INursingProjectService {
     @Autowired
     private NursingProjectMapper nursingProjectMapper;
 
@@ -32,8 +31,7 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
      * @return 护理项目
      */
     @Override
-    public NursingProject selectNursingProjectById(Long id)
-    {
+    public NursingProject selectNursingProjectById(Long id) {
         return getById(id);
     }
 
@@ -44,8 +42,7 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
      * @return 护理项目
      */
     @Override
-    public List<NursingProject> selectNursingProjectList(NursingProject nursingProject)
-    {
+    public List<NursingProject> selectNursingProjectList(NursingProject nursingProject) {
         return nursingProjectMapper.selectNursingProjectList(nursingProject);
     }
 
@@ -56,8 +53,7 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
      * @return 结果
      */
     @Override
-    public int insertNursingProject(NursingProject nursingProject)
-    {
+    public int insertNursingProject(NursingProject nursingProject) {
         return save(nursingProject) ? 1 : 0;
     }
 
@@ -68,8 +64,7 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
      * @return 结果
      */
     @Override
-    public int updateNursingProject(NursingProject nursingProject)
-    {
+    public int updateNursingProject(NursingProject nursingProject) {
         return updateById(nursingProject) ? 1 : 0;
     }
 
@@ -80,8 +75,7 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
      * @return 结果
      */
     @Override
-    public int deleteNursingProjectByIds(Long[] ids)
-    {
+    public int deleteNursingProjectByIds(Long[] ids) {
         return removeByIds(Arrays.asList(ids)) ? 1 : 0;
     }
 
@@ -92,8 +86,22 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
      * @return 结果
      */
     @Override
-    public int deleteNursingProjectById(Long id)
-    {
+    public int deleteNursingProjectById(Long id) {
         return removeById(id) ? 1 : 0;
+    }
+
+    @Override
+    public List<NursingProjectVo> listAll() {
+        LambdaQueryWrapper<NursingProject> qw = new LambdaQueryWrapper<>();
+        qw.eq(NursingProject::getStatus, 1)
+                .orderByAsc(NursingProject::getOrderNo);
+        List<NursingProject> nursingProjects = nursingProjectMapper.selectList(qw);
+        List<NursingProjectVo> voList = nursingProjects.stream().map(nursingProject ->
+                NursingProjectVo.builder()
+                        .label(nursingProject.getName())
+                        .value(String.valueOf(nursingProject.getId()))
+                        .build()
+        ).collect(Collectors.toList());
+        return voList;
     }
 }

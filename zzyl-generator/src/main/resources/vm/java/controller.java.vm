@@ -108,7 +108,8 @@ public class ${ClassName}Controller extends BaseController
     @PreAuthorize("@ss.hasPermi('${permissionPrefix}:edit')")
     @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
     @PutMapping
-    public R<String> edit(@RequestBody ${ClassName} ${className})
+    @ApiOperation("修改${functionName}")
+    public R<String> edit(@ApiParam(value = "${functionName}实体", required = true) @RequestBody ${ClassName} ${className})
     {
 ##        return toAjax(${className}Service.update${ClassName}(${className}));
         return R.okOrFail(${className}Service.update${ClassName}(${className}));

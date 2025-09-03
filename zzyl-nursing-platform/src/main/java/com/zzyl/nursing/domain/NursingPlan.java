@@ -24,7 +24,7 @@ public class NursingPlan extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
-    private Integer id;
+    private Long id;
 
     /** 排序号 */
     @ApiModelProperty("排序号")

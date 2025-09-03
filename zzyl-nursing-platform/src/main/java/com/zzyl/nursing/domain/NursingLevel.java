@@ -2,6 +2,7 @@ package com.zzyl.nursing.domain;
 
 import java.math.BigDecimal;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import com.zzyl.common.annotation.Excel;
@@ -25,7 +26,7 @@ public class NursingLevel extends BaseEntity
 
     /** 主键ID */
     @ApiModelProperty("主键ID")
-    private Long id;
+    private Integer id;
 
     /** 等级名称 */
     @Excel(name = "等级名称")
@@ -35,7 +36,7 @@ public class NursingLevel extends BaseEntity
     /** 护理计划ID */
     @Excel(name = "护理计划ID")
     @ApiModelProperty("护理计划ID")
-    private Long lplanId;
+    private Integer lplanId;
 
     /** 护理费用 */
     @Excel(name = "护理费用")
@@ -51,6 +52,12 @@ public class NursingLevel extends BaseEntity
     @Excel(name = "等级说明")
     @ApiModelProperty("等级说明")
     private String description;
+
+    /**护理计划名称*/
+    @Excel(name = "护理计划名称")
+    @ApiModelProperty("护理计划名称")
+    @TableField(exist = false)
+    private String PlanName;
 
 
 }

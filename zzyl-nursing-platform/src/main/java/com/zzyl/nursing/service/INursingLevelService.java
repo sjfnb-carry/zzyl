@@ -3,6 +3,8 @@ package com.zzyl.nursing.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingLevel;
+import com.zzyl.nursing.dto.NursingLevelDto;
+import com.zzyl.nursing.vo.NursingLevelVo;
 
 /**
  * 护理等级Service接口
@@ -18,7 +20,7 @@ public interface INursingLevelService extends IService<NursingLevel>
      * @param id 护理等级主键
      * @return 护理等级
      */
-    public NursingLevel selectNursingLevelById(Long id);
+    public NursingLevelVo selectNursingLevelById(Integer id);
 
     /**
      * 查询护理等级列表
@@ -34,7 +36,7 @@ public interface INursingLevelService extends IService<NursingLevel>
      * @param nursingLevel 护理等级
      * @return 结果
      */
-    public int insertNursingLevel(NursingLevel nursingLevel);
+    public int insertNursingLevel(NursingLevelDto nursingLevelDto);
 
     /**
      * 修改护理等级
@@ -42,7 +44,7 @@ public interface INursingLevelService extends IService<NursingLevel>
      * @param nursingLevel 护理等级
      * @return 结果
      */
-    public int updateNursingLevel(NursingLevel nursingLevel);
+    public int updateNursingLevel(NursingLevelDto nursingLevelDto);
 
     /**
      * 批量删除护理等级
@@ -58,5 +60,7 @@ public interface INursingLevelService extends IService<NursingLevel>
      * @param id 护理等级主键
      * @return 结果
      */
-    public int deleteNursingLevelById(Long id);
+    public int deleteNursingLevelById(Integer id);
+
+    List<NursingLevel> listAll();
 }
